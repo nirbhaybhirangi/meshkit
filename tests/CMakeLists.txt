@@ -12,7 +12,12 @@ set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(meshkit_tests test_mesh.cpp test_io_obj.cpp test_io_stl.cpp)
+add_executable(
+  meshkit_tests
+  test_generators.cpp
+  test_io_obj.cpp
+  test_io_stl.cpp
+  test_mesh.cpp)
 target_link_libraries(meshkit_tests PRIVATE meshkit meshkit_warnings GTest::gtest_main)
 
 include(GoogleTest)

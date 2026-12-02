@@ -43,6 +43,7 @@ endif()
 
 add_library(
   meshkit STATIC
+  src/generators.cpp
   src/mesh.cpp
   src/io.cpp
   src/io_obj.cpp
