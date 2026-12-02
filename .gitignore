@@ -1,0 +1,30 @@
+# Build trees
+build/
+out/
+cmake-build-*/
+_skbuild/
+CMakeUserPresets.json
+compile_commands.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch outputs from the CLI and benchmarks
+*.obj
+*.stl
+!tests/data/*.obj
+!tests/data/*.stl
+bench_tmp_*
+.env

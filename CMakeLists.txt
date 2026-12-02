@@ -1,0 +1,57 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(
+  meshkit
+  VERSION 1.0.0
+  DESCRIPTION "Triangle mesh processing library and CLI"
+  LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+  set(MESHKIT_TOP_LEVEL ON)
+else()
+  set(MESHKIT_TOP_LEVEL OFF)
+endif()
+
+option(MESHKIT_BUILD_TESTS "Build the GoogleTest unit tests" ${MESHKIT_TOP_LEVEL})
+option(MESHKIT_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# MinGW executables otherwise need libstdc++/libgcc DLLs on PATH at runtime.
+if(MINGW)
+  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+endif()
+
+# Warning flags shared by every first-party target.
+add_library(meshkit_warnings INTERFACE)
+if(MSVC)
+  target_compile_options(meshkit_warnings INTERFACE /W4 /permissive-
+                                                    $<$<BOOL:${MESHKIT_WARNINGS_AS_ERRORS}>:/WX>)
+else()
+  target_compile_options(
+    meshkit_warnings INTERFACE -Wall -Wextra -Wpedantic -Wshadow
+                               $<$<BOOL:${MESHKIT_WARNINGS_AS_ERRORS}>:-Werror>)
+endif()
+
+add_library(meshkit STATIC src/mesh.cpp)
+add_library(meshkit::meshkit ALIAS meshkit)
+target_include_directories(meshkit PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>)
+target_compile_features(meshkit PUBLIC cxx_std_17)
+target_link_libraries(meshkit PRIVATE meshkit_warnings)
+if(MSVC)
+  # M_PI and friends; silence fopen deprecation noise.
+  target_compile_definitions(meshkit PUBLIC _USE_MATH_DEFINES _CRT_SECURE_NO_WARNINGS)
+endif()
+
+if(MESHKIT_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
