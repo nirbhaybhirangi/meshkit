@@ -41,7 +41,7 @@ else()
                                $<$<BOOL:${MESHKIT_WARNINGS_AS_ERRORS}>:-Werror>)
 endif()
 
-add_library(meshkit STATIC src/mesh.cpp)
+add_library(meshkit STATIC src/mesh.cpp src/io_obj.cpp)
 add_library(meshkit::meshkit ALIAS meshkit)
 target_include_directories(meshkit PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>)
 target_compile_features(meshkit PUBLIC cxx_std_17)

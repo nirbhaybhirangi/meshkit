@@ -19,7 +19,7 @@ constexpr Index kInvalidIndex = 0xFFFFFFFFu;
 /// reference them by index. Faces are expected to be counter-clockwise when
 /// seen from outside, so normals point outwards.
 class Mesh {
-  public:
+public:
     Mesh() = default;
     Mesh(std::vector<Vec3> vertices, std::vector<Triangle> faces);
 
@@ -52,7 +52,7 @@ class Mesh {
     /// Returns the number of vertices removed.
     std::size_t remove_unreferenced_vertices();
 
-  private:
+private:
     std::vector<Vec3> vertices_;
     std::vector<Triangle> faces_;
 };
