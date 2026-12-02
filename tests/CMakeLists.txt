@@ -19,7 +19,8 @@ add_executable(
   test_half_edge.cpp
   test_io_obj.cpp
   test_io_stl.cpp
-  test_mesh.cpp)
+  test_mesh.cpp
+  test_topology.cpp)
 target_link_libraries(meshkit_tests PRIVATE meshkit meshkit_warnings GTest::gtest_main)
 
 include(GoogleTest)

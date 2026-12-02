@@ -47,6 +47,8 @@ add_library(
   src/geometry.cpp
   src/half_edge.cpp
   src/mesh.cpp
+  src/topology.cpp
+  src/weld.cpp
   src/io.cpp
   src/io_obj.cpp
   src/io_stl.cpp)
