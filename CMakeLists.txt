@@ -44,6 +44,7 @@ endif()
 add_library(
   meshkit STATIC
   src/generators.cpp
+  src/geometry.cpp
   src/half_edge.cpp
   src/mesh.cpp
   src/io.cpp

@@ -15,6 +15,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(
   meshkit_tests
   test_generators.cpp
+  test_geometry.cpp
   test_half_edge.cpp
   test_io_obj.cpp
   test_io_stl.cpp
