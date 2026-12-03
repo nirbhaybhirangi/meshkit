@@ -13,6 +13,9 @@ else()
 endif()
 
 option(MESHKIT_BUILD_TESTS "Build the GoogleTest unit tests" ${MESHKIT_TOP_LEVEL})
+option(MESHKIT_BUILD_CLI "Build the meshkit command-line tool" ON)
+option(MESHKIT_BUILD_BENCH "Build the benchmark executable" ${MESHKIT_TOP_LEVEL})
+option(MESHKIT_BUILD_PYTHON "Build the pybind11 Python module" OFF)
 option(MESHKIT_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -61,6 +64,12 @@ target_link_libraries(meshkit PRIVATE meshkit_warnings)
 if(MSVC)
   # M_PI and friends; silence fopen deprecation noise.
   target_compile_definitions(meshkit PUBLIC _USE_MATH_DEFINES _CRT_SECURE_NO_WARNINGS)
+endif()
+
+if(MESHKIT_BUILD_CLI)
+  add_executable(meshkit_cli cli/main.cpp)
+  set_target_properties(meshkit_cli PROPERTIES OUTPUT_NAME meshkit)
+  target_link_libraries(meshkit_cli PRIVATE meshkit meshkit_warnings)
 endif()
 
 if(MESHKIT_BUILD_TESTS)
