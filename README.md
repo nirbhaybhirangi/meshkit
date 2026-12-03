@@ -232,7 +232,8 @@ pip install ./python          # builds the extension with scikit-build-core + py
 
 ```python
 import meshkit
-V, F = meshkit.icosphere(level=4)              # V: float64 (n, 3), F: uint32 (m, 3)
+
+V, F = meshkit.icosphere(level=4)  # V: float64 (n, 3), F: uint32 (m, 3)
 V2, F2 = meshkit.simplify(V, F, ratio=0.1)
 V3, F3 = meshkit.smooth(V2, F2, method="taubin", iterations=10)
 print(meshkit.info(V3, F3)["watertight"])
