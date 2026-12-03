@@ -20,6 +20,7 @@ add_executable(
   test_io_obj.cpp
   test_io_stl.cpp
   test_mesh.cpp
+  test_simplify.cpp
   test_smoothing.cpp
   test_topology.cpp)
 target_link_libraries(meshkit_tests PRIVATE meshkit meshkit_warnings GTest::gtest_main)
