@@ -1,0 +1,31 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "meshkit"
+version = "1.0.0"
+description = "Python bindings for the meshkit C++17 triangle-mesh library"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nirbhay Bhirangi" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.scikit-build]
+# The CMake project lives in the repository root, one level up.
+cmake.source-dir = ".."
+cmake.build-type = "Release"
+wheel.packages = []
+
+[tool.scikit-build.cmake.define]
+MESHKIT_BUILD_PYTHON = "ON"
+MESHKIT_BUILD_TESTS = "OFF"
+MESHKIT_BUILD_BENCH = "OFF"
+MESHKIT_BUILD_CLI = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
