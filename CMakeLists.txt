@@ -72,6 +72,11 @@ if(MESHKIT_BUILD_CLI)
   target_link_libraries(meshkit_cli PRIVATE meshkit meshkit_warnings)
 endif()
 
+if(MESHKIT_BUILD_BENCH)
+  add_executable(meshkit_bench bench/bench.cpp)
+  target_link_libraries(meshkit_bench PRIVATE meshkit meshkit_warnings)
+endif()
+
 if(MESHKIT_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
